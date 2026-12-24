@@ -301,7 +301,7 @@ create function pm_public(p_slug text) returns json language sql stable security
   select json_build_object('shop',s.name,'price',s.price,'priority',pm_priority_price(s.id),
     'table',(select coalesce(json_agg(json_build_object('name',name,'wins',wins) order by seated_at,id),'[]') from pm_entries where shop_id=s.id and status='table'),
     'queue',(select coalesce(json_agg(json_build_object('name',name,'kind',kind) order by pos),'[]') from pm_queue(s.id)),
-    'minutes',(select coalesce(greatest(1,round(percentile_cont(0.5) within group(order by extract(epoch from ended_at-started_at)/60))),10) from (select * from pm_games where shop_id=s.id and not voided order by id desc limit 30) g))
+    'minutes',(select greatest(1,coalesce(round(percentile_cont(0.5) within group(order by extract(epoch from ended_at-started_at)/60)),10)) from (select * from pm_games where shop_id=s.id and not voided order by id desc limit 30) g))
   from pm_shops s where s.slug=p_slug $$;
 
 -- ---------- set-up, run by you in the SQL editor only ----------
