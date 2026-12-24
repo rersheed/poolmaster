@@ -46,7 +46,7 @@ function drawCup() {
   else if (st === 'open') {
     const pz = c.prizes.filter(x => x > 0).map(N), z = s.closing;
     top = `<h2>${esc(c.name)}</h2><p>${c.players.length} of ${c.size} places taken. ${c.fee ? N(c.fee) : 'Free'} to enter. ${pz.length ? 'Prizes: ' + pz.join(', ') : 'No cash prizes'}. ${cupRules(c)}.</p>
-      <ul class="slots">${Array.from({ length: c.size }, (_, i) => { const p = c.players[i]; return `<li class="${p ? '' : 'open'}"><div class="ball" style="--c:${ballColours[i % 8]}"><b>${i + 1}</b></div><strong>${p ? esc(p.name) : 'Open'}</strong>${p ? `<button class="ghost" data-out="${p.id}">${sure === 'o' + p.id ? 'Confirm ' + N(c.fee) + ' back' : 'Refund'}</button>` : ''}</li>`; }).join('')}</ul>`;
+      <ul class="slots">${Array.from({ length: c.size }, (_, i) => { const p = c.players[i]; return `<li class="${p ? '' : 'open'}"><div class="ball" style="--c:${ballColours[i % 8]}"><b>${i + 1}</b></div><strong>${p ? esc(p.name) : 'Open'}</strong>${p ? `<button class="ghost" data-out="${p.id}">${sure === 'o' + p.id ? (c.fee ? 'Confirm ' + N(c.fee) + ' back' : 'Confirm: remove') : c.fee ? 'Refund' : 'Remove'}</button>` : ''}</li>`; }).join('')}</ul>`;
     acts = `<button class="go" data-do="draw" ${c.players.length < 2 ? 'disabled' : ''}>${sure === 'draw' ? (z.n ? `Confirm: close queue, refund ${N(z.sum)} to ${pl(z.n, 'player')}` : 'Confirm the draw') : 'Make the draw'}</button>` +
       (boss ? `<button class="ghost" data-do="edit">Change settings</button><button class="ghost" data-do="cancel">${sure === 'cancel' ? 'Confirm: cancel and refund everyone' : 'Cancel tournament'}</button>` : '');
   } else if (st === 'live') {
