@@ -2,6 +2,7 @@
 <resources>
   <string name="app_name">PoolMaster</string>
   <string name="offline">No network.\nCheck your data or Wi-Fi, then try again.</string>
+  <string name="noprint">This phone cannot print. Open the results in Chrome instead.</string>
   <string name="retry">Try again</string>
   <color name="deep">#084b77</color>
   <color name="cloth">#0c6ba6</color>

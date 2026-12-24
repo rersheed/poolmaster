@@ -57,7 +57,7 @@ function drawCup() {
     top = champion(c, `<span class="bt">${due.map(i => `<button class="go" data-prize="${i + 1}">${sure === 'p' + (i + 1) ? 'Confirm: ' : 'Pay '}${esc(c.winners[i])} ${N(c.prizes[i])} cash</button>`).join('')}<button class="ghost" data-do="close" ${due.length ? 'disabled' : ''}>Close tournament</button></span>`);
   }
   if ((st === 'live' && c.matches.some(m => m.sa + m.sb)) || (st === 'done' && !c.paid.length)) acts = `<button class="ghost" data-do="undo">${sure === 'cu' ? 'Confirm: undo last result' : 'Undo last result'}</button>`;
-  $('ctop').innerHTML = top; $('cacts').innerHTML = acts;
+  $('ctop').innerHTML = top; $('cacts').innerHTML = acts + `<a class="btn plain" href="results.html">${st === 'live' || st === 'done' ? 'Print or download' : 'Past tournaments'}</a>`;
   $('cset').hidden = !(boss && (!c || editing)); $('csh').textContent = c ? 'Change tournament settings' : 'Set up a tournament'; $('csb').textContent = c ? 'Save settings' : 'Open registration'; $('csx').hidden = !c; $('c-fee').disabled = !!(c && c.players.length); sums();
   $('creg').hidden = st !== 'open' || editing || c.players.length >= c.size; if (c) $('crb').textContent = c.fee ? `Collect ${N(c.fee)} and register` : 'Register';
   $('known').innerHTML = s.names.map(n => `<option value="${esc(n)}">`).join('');

@@ -4,8 +4,9 @@ Queue, payments and owner's report for a one-table pool shop. First shop: El-Hay
 
 - `index.html`: the players' page, no login. The QR code opens this one: https://rersheed.github.io/poolmaster/
 - `staff.html`: attendant and owner login: https://rersheed.github.io/poolmaster/staff.html
+- `results.html`: any tournament on paper: the bracket and every match, to print or save as PDF.
 - `config.js`: Supabase address, publishable key and the shop's short name. Never put a secret key here.
-- `db/001_poolmaster.sql`, then `db/002_tournament.sql`: the database, already installed. Everything in it starts with `pm_`.
+- `db/001_poolmaster.sql`, then `db/002_tournament.sql` and `db/003_results.sql`: the database, already installed. Everything in it starts with `pm_`.
 
 ## Adding staff
 1. In Supabase, under Authentication, Users, create the login and tick Auto Confirm User.

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="app.css?v=4">
+<title>Tournament results</title>
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding-block:14px}.tools label{flex:1 1 220px}.tools button{flex:none}
+.paper{background:#fff;color:#10222f;--soft:#5b6f7c;--line:#cbd8e0;--bg:#fff;--ink:#10222f;color-scheme:light}
+.sheet{width:1080px;margin:0 auto;padding:22px;font-size:14px}.top{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:4px solid #084b77;padding-bottom:10px;margin-bottom:10px}.top h1{font-size:30px;line-height:1.1;font-weight:800}.top p{line-height:1.35}.win{text-align:right;flex:none}.win b{display:block;font-size:28px;line-height:1.1;font-weight:800;color:#b01823}
+.sheet .br{gap:26px;padding:0}.sheet .col{flex:1 1 0}.sheet .col h3{font-size:14px;margin-bottom:2px}.sheet .m{padding:2px 0}.sheet .m ul{border-radius:5px;background:#fff}.sheet .m li{min-height:0;padding:0 8px;line-height:19px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}.sheet .m li.w{font-weight:800}
+.sheet .col:not(:last-child) .m::after{right:-13px;width:13px}.sheet .col+.col .m::before{left:-13px;width:13px}
+.p1{position:relative}.third{position:absolute;right:0;bottom:0;width:200px;background:#fff}.sheet .third .col{flex:1!important}.few .m li{line-height:28px;font-size:17px}.few .m{padding:7px 0}.few.short{padding-bottom:110px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:4px 10px;border-bottom:1px solid #cbd8e0}th{background:#084b77;color:#fff}td.s{text-align:center;white-space:nowrap}td b{font-weight:800}.list{columns:3;font-size:18px;list-style:decimal;padding-left:28px}.list li{padding:4px 0;break-inside:avoid}
+@media print{@page{size:A4 landscape;margin:8mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header,.tools,#off{display:none!important}body{background:#fff}main{max-width:none!important;padding:0!important}.scroll{overflow:visible}.sheet{width:281mm;padding:0;font-size:12px}.p1{height:192mm;display:flex;flex-direction:column;break-after:page;overflow:hidden}.p1:last-child{break-after:auto}.p1 .br{flex:1;min-height:0}.p1 .third{width:52mm}.top{padding-bottom:1.5mm;margin-bottom:1.5mm}.top h1{font-size:7mm}.win b{font-size:6.5mm}.p1:not(.few) .m{padding:.35mm 0}.p1:not(.few) .m li{line-height:4.35mm;font-size:3.5mm}td,th{padding:1px 8px;line-height:1.17}tr{break-inside:avoid}}
+</style></head><body>
+<header><div class="in"><h1 id="shop">Tournament results</h1><button id="back">Back</button></div></header>
+<div class="off" id="off" role="status" hidden><div class="in">No network. Trying again soon.</div></div>
+<main><div class="in"><div class="tools"><label class="f">Tournament<select id="pick"></select></label><button class="go" id="print" disabled>Print or save as PDF</button></div><p id="note" class="small" role="status"></p></div>
+<div class="scroll paper" id="paper" tabindex="0" aria-label="Results sheet"></div></main>
+<script src="config.js?v=4"></script><script src="supabase.js?v=4"></script><script src="shared.js?v=4"></script><script src="results.js?v=4"></script>
+</body></html>

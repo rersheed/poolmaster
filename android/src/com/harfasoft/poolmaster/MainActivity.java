@@ -2,8 +2,11 @@ package com.harfasoft.poolmaster;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.Context;
 import android.net.Uri;
 import android.os.Bundle;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
 import android.view.Gravity;
 import android.view.View;
 import android.webkit.*;
@@ -26,6 +29,7 @@ public class MainActivity extends Activity {
     s.setDomStorageEnabled(true); // keeps staff logged in
     s.setAllowFileAccess(false);
     s.setAllowContentAccess(false);
+    web.addJavascriptInterface(new Printer(), "PoolApp"); // only our own pages ever load in here
     web.setWebChromeClient(new WebChromeClient());
     web.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView v, String url) {
@@ -58,6 +62,21 @@ public class MainActivity extends Activity {
     load();
   }
 
+  /** Opens Android's print screen, which can also save as PDF. */
+  private class Printer {
+    @JavascriptInterface public void print(final String title) {
+      runOnUiThread(new Runnable() { @Override public void run() {
+        String name = title == null || title.isEmpty() ? "PoolMaster" : title;
+        PrintManager p = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+        if (p == null) { Toast.makeText(MainActivity.this, R.string.noprint, Toast.LENGTH_LONG).show(); return; }
+        try {
+          p.print(name, web.createPrintDocumentAdapter(name), new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape()).build());
+        } catch (RuntimeException e) { Toast.makeText(MainActivity.this, R.string.noprint, Toast.LENGTH_LONG).show(); }
+      } });
+    }
+  }
+
+  @Override public void onBackPressed() { if (!failed && web.canGoBack()) web.goBack(); else super.onBackPressed(); }
   private void load() { failed = false; web.loadUrl(START); }
   private void fail() { failed = true; web.setVisibility(View.INVISIBLE); offline.setVisibility(View.VISIBLE); }
   @Override protected void onResume() { super.onResume(); web.onResume(); if (failed) load(); }

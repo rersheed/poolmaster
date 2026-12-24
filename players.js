@@ -21,7 +21,7 @@ function draw() {
     <h2 style="margin-top:28px">To join</h2><ul class="sum"><li><span>Regular place</span><b>${N(d.price)}</b></li><li><span>Priority, go to the front</span><b>${N(d.priority)}</b></li></ul><p class="small" style="margin-top:6px">Pay the attendant.</p>`;
 }
 function drawCup(c) {
-  if (!c) { $('cuptop').innerHTML = '<h2>No tournament now</h2><p>The next one will show here when registration opens.</p>'; $('body').innerHTML = ''; return; }
+  if (!c) { $('cuptop').innerHTML = '<h2>No tournament now</h2><p>The next one will show here when registration opens.</p>'; $('body').innerHTML = '<a class="btn" href="results.html">See past tournaments</a>'; return; }
   const pz = places.map((n, i) => [n + ' prize', c.prizes[i]]).filter(x => x[1] > 0);
   const prizes = `<h2 style="margin-top:28px">Prizes</h2>${pz.length ? `<ul class="sum">${pz.map(x => `<li><span>${x[0]}</span><b>${N(x[1])}</b></li>`).join('')}</ul>` : '<p>No cash prizes.</p>'}<p class="small" style="margin-top:6px">Knockout. ${cupRules(c)}.</p>`;
   if (c.status === 'open') {
@@ -30,7 +30,7 @@ function drawCup(c) {
     $('body').innerHTML = `<h2>Registered players</h2>${c.players.length ? `<ol class="reg">${c.players.map(p => `<li>${esc(p.name)}</li>`).join('')}</ol>` : '<p>Nobody yet.</p>'}${prizes}`;
   } else {
     $('cuptop').innerHTML = c.status === 'live' ? `<p class="cap">${cupTitle(c)}</p><div class="rail">${cupTable(c)}</div>` : champion(c);
-    $('body').innerHTML = `<h2>Bracket</h2><div style="margin-top:10px">${bracket(c)}</div>${prizes}`;
+    $('body').innerHTML = `<h2>Bracket</h2><div style="margin-top:10px">${bracket(c)}</div><p style="margin-top:14px"><a class="btn" href="results.html">Print or download</a></p>${prizes}`;
   }
 }
 async function load() {
