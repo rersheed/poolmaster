@@ -77,7 +77,8 @@ public class MainActivity extends Activity {
   }
 
   @Override public void onBackPressed() { if (!failed && web.canGoBack()) web.goBack(); else super.onBackPressed(); }
-  private void load() { failed = false; web.loadUrl(START); }
+  private void load() { failed = false; web.loadUrl(START, java.util.Collections.singletonMap("Cache-Control", "no-cache")); // always the newest page
+   }
   private void fail() { failed = true; web.setVisibility(View.INVISIBLE); offline.setVisibility(View.VISIBLE); }
   @Override protected void onResume() { super.onResume(); web.onResume(); if (failed) load(); }
   @Override protected void onPause() { web.onPause(); super.onPause(); }

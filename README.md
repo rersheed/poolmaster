@@ -6,7 +6,7 @@ Queue, payments and owner's report for a one-table pool shop. First shop: El-Hay
 - `staff.html`: attendant and owner login: https://rersheed.github.io/poolmaster/staff.html
 - `results.html`: any tournament on paper: the bracket and every match, to print or save as PDF.
 - `config.js`: Supabase address, publishable key and the shop's short name. Never put a secret key here.
-- `db/001_poolmaster.sql`, then `db/002_tournament.sql` and `db/003_results.sql`: the database, already installed. Everything in it starts with `pm_`.
+- `db/001_poolmaster.sql`, then `db/002_tournament.sql` , `db/003_results.sql` and `db/004_reshuffle.sql`: the database, already installed. Everything in it starts with `pm_`.
 
 ## Adding staff
 1. In Supabase, under Authentication, Users, create the login and tick Auto Confirm User.
@@ -23,6 +23,7 @@ To remove someone:
 - Payments are never deleted. A refund is a new minus entry.
 - Games up to 5 am count for the evening before.
 - Only the owner can set up, change or cancel a tournament. The attendant registers players and records results.
+- The draw can be reshuffled until the first result is recorded. Each reshuffle shows in the owner's log.
 - The draw closes the queue and refunds everyone who has not finished a game.
 - A regular result can be undone for 15 minutes, and the owner sees it.
 
