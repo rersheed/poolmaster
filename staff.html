@@ -1,18 +1,35 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="app.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="app.css?v=2">
 <meta name="robots" content="noindex"><title>PoolMaster staff</title></head><body>
-<header><div class="in"><h1 id="shop">PoolMaster</h1><button id="t-table" hidden>Table</button><button id="t-owner" hidden>Report</button><button id="out" hidden>Log out</button></div></header>
+<header><div class="in"><h1 id="shop">PoolMaster</h1><button id="t-table" hidden>Table</button><button id="t-cup" hidden>Tournament</button><button id="t-owner" hidden>Report</button><button id="out" hidden>Log out</button></div></header>
 <div class="off" id="off" role="status" hidden><div class="in">No network. Nothing can be saved until it returns.</div></div>
 <main class="in nar pad" id="login" hidden><h2>Staff login</h2><form id="lf"><label class="f">Email<input id="em" type="email" autocomplete="username" required></label><label class="f">Password<input id="pw" type="password" autocomplete="current-password" required></label><button class="go" id="lb">Log in</button><p class="bad" id="le" role="alert"></p></form></main>
 <main id="work" hidden>
 <div class="hall"><div class="in"><div class="rail" id="tbl"></div><div class="bar"><p id="msg" role="status">Tap the winner when the game ends.</p><span class="bt" id="acts"></span></div></div></div>
-<div class="in pad two"><section><h2>Add a player</h2><form id="add" autocomplete="off">
+<div class="in pad two"><section id="closed" hidden><h2>No queue during a tournament</h2><p style="margin:6px 0 14px">Regular play opens again after the final.</p><button id="tocup">Go to the tournament</button></section><section id="adds"><h2>Add a player</h2><form id="add" autocomplete="off">
 <label class="f">Name or nickname<input id="name" list="known" maxlength="24" required></label><datalist id="known"></datalist>
 <fieldset><legend>Queue place</legend><label class="pick"><input type="radio" name="kind" id="k-r" value="regular" checked><span id="l-r"></span></label><label class="pick"><input type="radio" name="kind" id="k-p" value="priority"><span id="l-p"></span></label></fieldset>
 <fieldset><legend>Paid by</legend><label class="pick"><input type="radio" name="how" id="h-c" value="cash" checked><span>Cash</span></label><label class="pick"><input type="radio" name="how" id="h-t" value="transfer"><span>Transfer</span></label></fieldset>
 <button class="go" id="addb"></button><p class="bad" id="err" role="alert"></p></form></section>
-<section><h2 id="qh"></h2><p class="small" id="qn"></p><ol class="q" id="queue"></ol>
-<h2 style="margin-top:36px">Closing: count the cash</h2><form id="cf" autocomplete="off"><label class="f">Cash in hand from today (₦)<input id="cash" inputmode="numeric" required></label><button id="cb">Send count to the owner</button><p id="cm" role="status"></p></form></section></div></main>
+<section><div id="qwrap"><h2 id="qh"></h2><p class="small" id="qn"></p><ol class="q" id="queue"></ol><div style="height:36px"></div></div>
+<h2>Closing: count the cash</h2><form id="cf" autocomplete="off"><label class="f">Cash in hand from today (₦)<input id="cash" inputmode="numeric" required></label><button id="cb">Send count to the owner</button><p id="cm" role="status"></p></form></section></div></main>
+<main id="cup" hidden>
+<div class="hall"><div class="in"><div id="ctop"></div><div class="bar"><p id="cmsg" role="status"></p><span class="bt" id="cacts"></span></div></div></div>
+<div class="in pad">
+<section id="cset" hidden><h2 id="csh"></h2><p class="small">Knockout: lose a match and you are out. Set a prize to 0 to leave it out.</p><form id="csf" autocomplete="off"><div class="set">
+<label class="f">Tournament name<input id="c-name" maxlength="30" required></label>
+<label class="f">Rounds<select id="c-rounds"><option value="1">1 round, 2 players</option><option value="2">2 rounds, up to 4 players</option><option value="3" selected>3 rounds, up to 8 players</option><option value="4">4 rounds, up to 16 players</option><option value="5">5 rounds, up to 32 players</option></select></label>
+<label class="f">Wins needed in each match<select id="c-wins"><option value="1" selected>1 win (single game)</option><option value="2">2 wins (best of 3)</option><option value="3">3 wins (best of 5)</option></select></label>
+<label class="f">Wins needed in the final<select id="c-final"><option value="0" selected>Same as other matches</option><option value="1">1 win (single game)</option><option value="2">2 wins (best of 3)</option><option value="3">3 wins (best of 5)</option></select></label>
+<label class="f">Entry fee (₦)<input id="c-fee" type="number" min="0" max="1000000" step="50" value="500" required></label>
+<label class="f">First prize (₦)<input id="c-p1" type="number" min="0" step="50" value="2000" required></label>
+<label class="f">Second prize (₦)<input id="c-p2" type="number" min="0" step="50" value="1000" required></label>
+<label class="f">Third prize (₦)<input id="c-p3" type="number" min="0" step="50" value="0" required></label></div>
+<p id="csum" style="font-weight:700"></p><span class="bt"><button class="go" id="csb"></button><button type="button" id="csx">Cancel changes</button></span><p class="bad" id="cse" role="alert"></p></form></section>
+<section id="creg" style="max-width:560px" hidden><h2>Register a player</h2><form id="crf" autocomplete="off"><label class="f">Name or nickname<input id="c-player" list="known" maxlength="24" required></label>
+<fieldset><legend>Paid by</legend><label class="pick"><input type="radio" name="chow" id="ch-c" value="cash" checked><span>Cash</span></label><label class="pick"><input type="radio" name="chow" id="ch-t" value="transfer"><span>Transfer</span></label></fieldset>
+<button class="go" id="crb"></button><p class="bad" id="cre" role="alert"></p></form></section>
+<section id="cbr" hidden></section></div></main>
 <main id="owner" hidden></main>
-<script src="config.js"></script><script src="supabase.js"></script><script src="shared.js"></script><script src="staff.js"></script>
+<script src="config.js?v=2"></script><script src="supabase.js?v=2"></script><script src="shared.js?v=2"></script><script src="staff.js?v=2"></script>
 </body></html>
