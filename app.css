@@ -1,4 +1,6 @@
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a26);--ink:light-dark(#10222f,#eef6fb);--soft:light-dark(#4c606d,#a9c0ce);--line:light-dark(#cbd8e0,#2b4354);--zone:light-dark(#e6f3fb,#12293a);--cloth:#0c6ba6;--deep:#084b77;--red:#c81e2b;--yel:#ffd02e;--bad:light-dark(#b01823,#ff9a9f)}
+:root{color-scheme:light;--bg:#fff;--ink:#10222f;--soft:#4c606d;--line:#cbd8e0;--zone:#e6f3fb;--cloth:#0c6ba6;--deep:#084b77;--red:#c81e2b;--yel:#ffd02e;--bad:#b01823}
+/* Dark colours only where the phone's browser is new enough */
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a26);--ink:light-dark(#10222f,#eef6fb);--soft:light-dark(#4c606d,#a9c0ce);--line:light-dark(#cbd8e0,#2b4354);--zone:light-dark(#e6f3fb,#12293a);--bad:light-dark(#b01823,#ff9a9f)}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
 h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}h2{font-size:22px;line-height:1.15;font-weight:700}

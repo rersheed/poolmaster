@@ -25,3 +25,6 @@ To remove someone:
 
 ## Not in this version
 Offline recording, tournaments, ads and the TV display.
+
+## Android app for staff
+`android/` holds a small app that shows `staff.html`. Changes to the website reach it without a new APK. `android/build.sh` builds it. The signing key is kept outside this repository; without it, the installed app cannot be updated.

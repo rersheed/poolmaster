@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">PoolMaster</string>
+  <string name="offline">No network.\nCheck your data or Wi-Fi, then try again.</string>
+  <string name="retry">Try again</string>
+  <color name="deep">#084b77</color>
+  <color name="cloth">#0c6ba6</color>
+  <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:statusBarColor">@color/deep</item>
+    <item name="android:navigationBarColor">@color/deep</item>
+    <item name="android:windowBackground">@color/cloth</item>
+    <item name="android:colorAccent">@color/cloth</item>
+  </style>
+</resources>

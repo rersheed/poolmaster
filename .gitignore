@@ -1,0 +1,4 @@
+android/out/
+*.jks
+*.keystore
+password.txt
