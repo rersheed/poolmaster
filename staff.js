@@ -1,6 +1,6 @@
 // Attendant and owner screens. The database checks every price and permission again.
-let shop = null, s = null, r = null, view = 'table', busy = false, moving = 0, sure = '', day = null, watching = false, asked = 0, editing = false;
-const show = v => { for (const x of ['login', 'work', 'cup', 'owner']) $(x).hidden = x !== v; };
+let shop = null, s = null, r = null, view = 'table', busy = false, moving = 0, sure = '', day = null, watching = false, asked = 0, editing = false, code = '';
+const show = v => { for (const x of ['login', 'work', 'cup', 'qr', 'owner']) $(x).hidden = x !== v; };
 
 function drawWork() {
   const full = s.table.length === 2, live = s.cup && s.cup.status === 'live';
@@ -42,7 +42,7 @@ const ballColours = ['#ffd02e', '#1b3f9c', '#c81e2b', '#5a2d82', '#e8641b', '#1c
 function drawCup() {
   const c = s.cup, st = c ? c.status : '', boss = shop.role === 'owner'; let top = '', acts = '';
   if (st !== 'open') editing = false;
-  if (!c) top = `<h2>No tournament running</h2><p>${boss ? 'Set one up below. Regular play goes on until the draw, then the queue closes.' : 'The owner sets up tournaments. It will show here when registration opens.'}</p>`;
+  if (!c) top = `<h2>No tournament running</h2><p>${boss ? 'Set one up below. Regular play goes on until the draw, then the queue closes.' : 'To set up a tournament, log in as the owner. It will show here when registration opens.'}</p>`;
   else if (st === 'open') {
     const pz = c.prizes.filter(x => x > 0).map(N), z = s.closing;
     top = `<h2>${esc(c.name)}</h2><p>${c.players.length} of ${c.size} places taken. ${c.fee ? N(c.fee) : 'Free'} to enter. ${pz.length ? 'Prizes: ' + pz.join(', ') : 'No cash prizes'}. ${cupRules(c)}.</p>
@@ -63,6 +63,16 @@ function drawCup() {
   $('known').innerHTML = s.names.map(n => `<option value="${esc(n)}">`).join('');
   $('cbr').hidden = st !== 'live' && st !== 'done'; if (!$('cbr').hidden) $('cbr').innerHTML = `<h2>Bracket</h2>${st === 'live' ? '<p class="small">If a player does not show up, tap his opponent as the winner.</p>' : ''}<div style="margin-top:10px">${bracket(c)}</div>`;
 }
+// The pictures are made for this site's address. If the site moves, make qr-queue.svg and qr-tournament.svg again.
+function drawQr() {
+  const c = s.cup, k = code || (c ? 'cup' : 'queue'), link = 'https://rersheed.github.io/poolmaster/' + (k === 'cup' ? '?t=cup' : '');
+  document.querySelectorAll('#qseg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.q === k));
+  $('qt').textContent = k === 'cup' ? (c ? c.name : 'Tournament') : shop.shop;
+  $('qp').textContent = k === 'cup' ? 'Scan to see the players, matches and results.' : 'Scan to see the queue and your waiting time.';
+  const src = k === 'cup' ? 'qr-tournament.svg' : 'qr-queue.svg'; if ($('qi').getAttribute('src') !== src) $('qi').src = src;
+  $('ql').textContent = link;
+  $('qw').href = 'https://wa.me/?text=' + encodeURIComponent((k === 'cup' ? `${c ? c.name : 'Tournament'} at ${shop.shop}. Follow the matches here: ` : `${shop.shop}. See the queue here: `) + link);
+}
 const num = i => Math.max(0, Math.round(+$(i).value) || 0);
 function sums() {
   const n = 2 ** num('c-rounds'), into = n * num('c-fee'), out = num('c-p1') + num('c-p2') + (n > 2 ? num('c-p3') : 0), k = into - out;
@@ -75,9 +85,9 @@ async function load() {
     if (view === 'owner') { const x = await call('pm_report', { p_shop: shop.id, p_day: day }); if (me !== asked) return; r = x; drawOwner(); }
     else { const x = await call('pm_state', { p_shop: shop.id }); if (me !== asked) return; s = x; redraw(); }
     $('off').hidden = true;
-  } catch (e) { if (e.net) $('off').hidden = false; else $(view === 'cup' ? 'cmsg' : 'msg').textContent = e.message; }
+  } catch (e) { if (e.net) $('off').hidden = false; else $(view === 'cup' ? 'cmsg' : view === 'qr' ? 'qp' : 'msg').textContent = e.message; }
 }
-const redraw = () => view === 'cup' ? drawCup() : drawWork();
+const redraw = () => view === 'cup' ? drawCup() : view === 'qr' ? drawQr() : drawWork();
 // Every change goes through here: one at a time, then reload what really happened.
 async function act(fn, args, where = 'msg') {
   if (busy) return false; busy = true; document.body.style.cursor = 'progress'; let ok = false;
@@ -132,8 +142,9 @@ $('add').onsubmit = async e => {
 $('cf').onsubmit = async e => { e.preventDefault(); const v = $('cash').value.replace(/[^\d]/g, ''); if (!v) { $('cm').textContent = 'Enter the cash you counted.'; return; } if (await act('pm_count_cash', { p_amount: +v }, 'cm')) e.target.reset(); };
 $('owner').onclick = e => { const b = e.target.closest('[data-day]'); if (b) { const x = new Date(r.day + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + +b.dataset.day); day = x.toISOString().slice(0, 10); if (day >= r.today) day = null; load(); } };
 $('owner').addEventListener('submit', async e => { e.preventDefault(); document.activeElement.blur(); const a = { p_price: +$('s-price').value, p_step: +$('s-step').value }; if (busy) return; busy = true; let t; try { t = await call('pm_settings', { p_shop: shop.id, ...a }); } catch (x) { t = x.net ? 'No network. Not saved.' : x.message; } busy = false; await load(); $('sm').textContent = t; });
-function go(v) { view = v; editing = false; sure = ''; show(v === 'table' ? 'work' : v); $('t-cup').setAttribute('aria-pressed', v === 'cup'); $('t-table').setAttribute('aria-pressed', v === 'table'); $('t-owner').setAttribute('aria-pressed', v === 'owner'); load(); }
-$('t-table').onclick = () => go('table'); $('t-cup').onclick = $('tocup').onclick = () => go('cup'); $('t-owner').onclick = () => { day = null; go('owner'); };
+function go(v) { view = v; editing = false; sure = ''; show(v === 'table' ? 'work' : v); $('t-cup').setAttribute('aria-pressed', v === 'cup'); $('t-qr').setAttribute('aria-pressed', v === 'qr'); $('t-table').setAttribute('aria-pressed', v === 'table'); $('t-owner').setAttribute('aria-pressed', v === 'owner'); load(); }
+$('t-table').onclick = () => go('table'); $('t-qr').onclick = () => go('qr'); $('qseg').onclick = e => { const b = e.target.closest('button'); if (b && s) { code = b.dataset.q; drawQr(); } };
+$('t-cup').onclick = $('tocup').onclick = () => go('cup'); $('t-owner').onclick = () => { day = null; go('owner'); };
 $('out').onclick = async () => { await db.auth.signOut({ scope: 'local' }); location.reload(); };
 
 async function enter() {
@@ -143,7 +154,7 @@ async function enter() {
   $('off').hidden = true;
   shop = mine.find(x => x.slug === POOL.shop) || mine[0];
   if (!shop) { show('login'); $('le').textContent = 'This account has not been added to a shop yet.'; return; }
-  $('shop').textContent = shop.shop; $('t-table').hidden = $('t-cup').hidden = false; $('t-owner').hidden = shop.role !== 'owner';
+  $('shop').textContent = shop.shop; $('t-table').hidden = $('t-cup').hidden = $('t-qr').hidden = false; $('t-owner').hidden = shop.role !== 'owner';
   go('table'); if (!watching) { watching = true; watch(shop.slug, () => { if (!busy) load(); }, 20000); }
 }
 $('lf').onsubmit = async e => {

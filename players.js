@@ -1,6 +1,6 @@
 // The page players open from the QR code. It only reads.
 const slug = new URLSearchParams(location.search).get('shop') || POOL.shop;
-let d = null, me = '', tab = '';
+let d = null, me = '', tab = new URLSearchParams(location.search).get('t') === 'cup' ? 'cup' : '';
 try { me = localStorage.getItem('pool-me') || ''; } catch {}
 
 function draw() {

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="app.css?v=2">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="app.css?v=3">
 <meta name="robots" content="noindex"><title>PoolMaster staff</title></head><body>
-<header><div class="in"><h1 id="shop">PoolMaster</h1><button id="t-table" hidden>Table</button><button id="t-cup" hidden>Tournament</button><button id="t-owner" hidden>Report</button><button id="out" hidden>Log out</button></div></header>
+<header><div class="in"><h1 id="shop">PoolMaster</h1><button id="t-table" hidden>Table</button><button id="t-cup" hidden>Tournament</button><button id="t-qr" hidden>QR</button><button id="t-owner" hidden>Report</button><button id="out" hidden>Log out</button></div></header>
 <div class="off" id="off" role="status" hidden><div class="in">No network. Nothing can be saved until it returns.</div></div>
 <main class="in nar pad" id="login" hidden><h2>Staff login</h2><form id="lf"><label class="f">Email<input id="em" type="email" autocomplete="username" required></label><label class="f">Password<input id="pw" type="password" autocomplete="current-password" required></label><button class="go" id="lb">Log in</button><p class="bad" id="le" role="alert"></p></form></main>
 <main id="work" hidden>
@@ -30,6 +30,7 @@
 <fieldset><legend>Paid by</legend><label class="pick"><input type="radio" name="chow" id="ch-c" value="cash" checked><span>Cash</span></label><label class="pick"><input type="radio" name="chow" id="ch-t" value="transfer"><span>Transfer</span></label></fieldset>
 <button class="go" id="crb"></button><p class="bad" id="cre" role="alert"></p></form></section>
 <section id="cbr" hidden></section></div></main>
+<main id="qr" hidden><div class="hall mid"><div class="in nar"><div class="seg" id="qseg"><button data-q="cup">Tournament</button><button data-q="queue">Queue</button></div><h2 id="qt"></h2><p id="qp"></p><img class="qr" id="qi" alt="QR code for players"><p id="ql" style="overflow-wrap:anywhere"></p><span class="bt"><a class="btn" id="qw">Send on WhatsApp</a></span></div></div></main>
 <main id="owner" hidden></main>
-<script src="config.js?v=2"></script><script src="supabase.js?v=2"></script><script src="shared.js?v=2"></script><script src="staff.js?v=2"></script>
+<script src="config.js?v=3"></script><script src="supabase.js?v=3"></script><script src="shared.js?v=3"></script><script src="staff.js?v=3"></script>
 </body></html>
